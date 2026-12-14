@@ -3,7 +3,7 @@
 **See your codebase's hidden wiring — circular dependencies, orphans, and hubs, right in your browser.**
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
-![Tests](https://img.shields.io/badge/tests-18%20passing-brightgreen.svg)
+![Tests](https://img.shields.io/badge/tests-27%20passing-brightgreen.svg)
 ![No backend](https://img.shields.io/badge/backend-none-blue.svg)
 ![100% client-side](https://img.shields.io/badge/privacy-100%25%20client--side-purple.svg)
 
@@ -293,12 +293,19 @@ in [`src/app.js`](src/app.js) only renders what the engine returns.
 npm test        # node --test — zero dependencies to install
 ```
 
-**18 tests** cover path normalisation, every import syntax, multi-line
-imports, comment/string masking, extension and `index.*` resolution, alias
-reporting, duplicate-edge collapsing, diamond graphs (no false-positive
-cycles), two SCCs joined by a bridge, self-imports, orphans vs. entry
-points, layer ordering, empty input, Markdown export, and a 500-file graph
-analysed in under a second.
+**27 tests** cover path normalisation, every import syntax (including
+multi-line `import`/`export … from` clauses), comment and string handling
+(imports inside block comments or string literals are not counted),
+extension/index resolution, alias reporting, duplicate-edge collapsing,
+diamond graphs (no false-positive cycles), two SCCs joined by a bridge,
+self-imports, orphans vs. entry points, layer ordering, empty input,
+Markdown export, a 500-file graph analysed in under a second, and a
+20,000-file dependency chain analysed without a stack overflow (the Tarjan
+pass is iterative). Seven of the tests cover folder-upload file selection:
+Windows paths, stripping the picked folder's root segment, ignored folders
+(including nested ones), files over 1 MiB and `*.min.*` files skipped and
+recorded with a reason, the supported JS/TS extensions, and a folder with
+zero source files.
 
 ---
 
@@ -312,7 +319,9 @@ depatlas/
 │   ├── app.js          # rendering, samples, folder reading, inspector, export
 │   └── styles.css      # "night atlas" visual identity
 ├── tests/
-│   └── graph.test.js   # node:test suite (18 tests)
+│   ├── graph.test.js          # engine tests
+│   ├── folder-upload.test.js  # folder selection tests
+│   └── deep-chain.test.js     # 20,000-file chain (27 tests total)
 ├── docs/
 │   └── preview.svg     # engine-generated preview
 ├── CONTRIBUTING.md
