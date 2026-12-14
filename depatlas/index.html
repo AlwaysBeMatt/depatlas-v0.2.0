@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DepAtlas — See your codebase's hidden wiring</title>
+<meta name="description" content="Paste your project's files and imports, get an interactive dependency map: circular dependencies, orphans, hubs and a shareable health report. 100% client-side." />
+<link rel="stylesheet" href="src/styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='30' cy='30' r='12' fill='%2322D3EE'/%3E%3Ccircle cx='72' cy='55' r='12' fill='%23E8ECF1'/%3E%3Ccircle cx='38' cy='78' r='12' fill='%23A7B0BE'/%3E%3C/svg%3E" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+      <line x1="30" y1="30" x2="72" y2="55" stroke="#576A86" stroke-width="5"/>
+      <line x1="72" y1="55" x2="38" y2="78" stroke="#576A86" stroke-width="5"/>
+      <line x1="38" y1="78" x2="30" y2="30" stroke="#576A86" stroke-width="5"/>
+      <circle cx="30" cy="30" r="12" fill="#22D3EE"/>
+      <circle cx="72" cy="55" r="12" fill="#E8ECF1"/>
+      <circle cx="38" cy="78" r="12" fill="#A7B0BE"/>
+    </svg>
+    <div>
+      <h1>DepAtlas</h1>
+      <p>See your codebase's hidden wiring — circular dependencies, orphans, and hubs, right in your browser.</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <span class="privacy-badge" title="Parsing happens locally in your browser">100% client-side — your code never leaves this tab</span>
+    <button id="export-md" class="btn btn-ghost" type="button">Export Markdown</button>
+    <button id="export-json" class="btn btn-ghost" type="button">Export JSON</button>
+  </div>
+</header>
+
+<section class="stats" id="stats" aria-live="polite"></section>
+
+<main class="layout">
+  <section class="panel input-panel" aria-label="Project input">
+    <h2>Your project</h2>
+    <p class="hint">
+      Open your project folder and DepAtlas reads its JS/TS files itself
+      (<code>node_modules</code>, <code>dist</code> and friends are skipped) —
+      or paste files below, one <code>// file:</code> header per file.
+      Shorthand works too: <code>src/a.js -&gt; src/b.js, src/c.js</code>
+    </p>
+    <button id="open-folder" class="btn btn-primary btn-folder" type="button">Open project folder</button>
+    <input id="folder-input" type="file" webkitdirectory directory multiple hidden tabindex="-1" aria-hidden="true" />
+    <div class="sample-row" role="group" aria-label="Sample projects">
+      <button class="btn btn-chip" type="button" data-sample="circular">Circular dependencies</button>
+      <button class="btn btn-chip" type="button" data-sample="clean">Clean architecture</button>
+      <button class="btn btn-chip" type="button" data-sample="shop">Small web shop</button>
+    </div>
+    <label class="sr-only" for="input">Project files and imports</label>
+    <textarea id="input" spellcheck="false" placeholder="// file: src/app.js&#10;import { api } from './api.js';&#10;&#10;// file: src/api.js&#10;export const api = {}; "></textarea>
+    <div class="input-actions">
+      <button id="analyze" class="btn btn-ghost" type="button">Draw my map</button>
+      <label class="btn btn-ghost file-btn">
+        Upload .txt
+        <input id="upload" type="file" accept=".txt,.md" />
+      </label>
+      <button id="clear" class="btn btn-ghost" type="button">Clear</button>
+    </div>
+    <p id="folder-summary" class="folder-summary" aria-live="polite" hidden></p>
+    <p id="input-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <section class="panel graph-panel" aria-label="Dependency map">
+    <div class="graph-head">
+      <h2>Dependency map</h2>
+      <label class="sr-only" for="node-search">Search files (press /)</label>
+      <input id="node-search" class="node-search" type="search" placeholder="Search files…  ( / )" autocomplete="off" />
+      <div class="legend" aria-label="Legend">
+        <span><i class="dot dot-entry"></i>Entry</span>
+        <span><i class="dot dot-node"></i>File</span>
+        <span><i class="dot dot-cycle"></i>In a cycle</span>
+        <span><i class="dot dot-orphan"></i>Orphan</span>
+      </div>
+    </div>
+    <div id="graph-wrap">
+      <div id="empty-state" class="empty-state">
+        <p class="empty-title">No map yet</p>
+        <p>Pick a sample on the left — it takes ten seconds — or paste your own project.</p>
+      </div>
+      <svg id="graph" role="img" aria-label="Dependency graph" hidden></svg>
+    </div>
+    <div id="insights" class="insights"></div>
+  </section>
+
+  <aside class="panel inspector" aria-label="File inspector">
+    <h2>Inspector</h2>
+    <div id="inspector-body">
+      <p class="hint">Click any file on the map to see what it imports, what imports it, and why it matters.</p>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <p>DepAtlas is open source under the MIT License — no backend, no API keys, no tracking.</p>
+</footer>
+
+<script src="src/graph.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

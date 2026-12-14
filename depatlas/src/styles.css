@@ -1,0 +1,193 @@
+/* DepAtlas visual identity: a technical map sheet.
+   Flat ink background. One accent (cyan) marks the
+   primary action, entry files, links and focus. Status colors mean status
+   only: rose = cycle, amber = orphan, green = healthy. Everything else is
+   neutral, and hierarchy comes from type, spacing and rules, not cards. */
+:root {
+  --bg: #0c0f14;
+  --surface: #12161d;
+  --surface-2: #171d26;
+  --inset: #0a0d12;
+  --border: #262f3d;
+  --border-strong: #3a465c;
+  --text: #e8ecf1;
+  --muted: #a7b0be;
+  --accent: #22d3ee;
+  --accent-hover: #67e8f9;
+  --amber: #f59e0b;
+  --rose: #f43f5e;
+  --green: #34d399;
+  --radius: 6px;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.55;
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Header: a ruled masthead, not a floating bar. */
+.topbar {
+  display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
+  padding: 18px clamp(16px, 4vw, 40px) 14px;
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; gap: 14px; align-items: center; }
+.logo { width: 42px; height: 42px; }
+.brand h1 { margin: 0; font-size: 1.55rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; }
+.brand p { margin: 2px 0 0; color: var(--muted); max-width: 62ch; }
+.topbar-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+/* Privacy note is a plain fact, so it reads as plain mono text, not a pill. */
+.privacy-badge { color: var(--muted); font-family: var(--mono); font-size: 0.78rem; margin-right: 4px; }
+
+.btn {
+  font: inherit; cursor: pointer; border-radius: var(--radius); padding: 9px 16px; min-height: 44px;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #06121f; font-weight: 700; }
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-ghost { background: transparent; }
+/* Sample choices are file-like labels: mono, rectangular, quiet. */
+.btn-chip {
+  min-height: 44px; padding: 9px 12px; font-family: var(--mono); font-size: 0.82rem;
+  background: transparent; color: var(--muted);
+}
+.btn-chip:hover { color: var(--text); }
+.file-btn { display: inline-flex; align-items: center; position: relative; }
+/* The file input stays focusable (visually hidden, not display:none) so
+   keyboard focus lands on it and the label can show it via :focus-within. */
+.file-btn input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.file-btn:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
+
+/* Stats: a ruled strip of figures, not a row of identical cards. */
+.stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px 24px;
+  padding: 14px clamp(16px, 4vw, 40px) 4px;
+}
+.stat-card { border-top: 2px solid var(--border-strong); padding-top: 8px; }
+.stat-card .value { font-family: var(--mono); font-size: 1.5rem; font-weight: 700; line-height: 1.15; }
+.stat-card .label { color: var(--muted); font-family: var(--mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.stat-card.good .value { color: var(--green); }
+.stat-card.warn .value { color: var(--amber); }
+.stat-card.bad .value { color: var(--rose); }
+
+/* Layout: the map is the sheet; input and inspector are quiet margins. */
+.layout {
+  display: grid; gap: 28px; padding: 14px clamp(16px, 4vw, 40px) 24px;
+  grid-template-columns: minmax(300px, 380px) 1fr minmax(260px, 320px);
+  align-items: start;
+}
+.panel { padding: 4px 0; }
+.graph-panel {
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 8px; padding: 18px;
+}
+.panel h2 {
+  margin: 0 0 10px; font-family: var(--mono); font-size: 0.8rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted);
+}
+.graph-panel h2 { color: var(--text); }
+.hint { color: var(--muted); font-size: 0.9rem; }
+code { font-family: var(--mono); font-size: 0.86em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+
+.sample-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+textarea {
+  width: 100%; min-height: 320px; resize: vertical; border-radius: var(--radius); padding: 12px;
+  background: var(--inset); color: var(--text); border: 1px solid var(--border);
+  font-family: var(--mono); font-size: 0.85rem; line-height: 1.5;
+}
+textarea:focus { border-color: var(--border-strong); }
+.input-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+/* Folder upload is the primary path in, so it sits above the paste box at
+   full panel width; paste + Draw my map stay the quiet secondary path. */
+.btn-folder { display: block; width: 100%; margin: 12px 0 4px; }
+.btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
+.folder-summary { color: var(--muted); font-size: 0.9rem; margin: 10px 0 0; }
+.error { color: var(--rose); }
+
+.graph-head { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.node-search {
+  font: inherit; font-family: var(--mono); font-size: 0.85rem; color: var(--text); background: var(--inset);
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; min-width: 190px; min-height: 44px;
+}
+.node-search:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.link-btn {
+  font: inherit; font-family: var(--mono); font-size: 0.88em; color: var(--accent);
+  background: none; border: none; padding: 10px 0; min-height: 44px;
+  cursor: pointer; text-align: left; word-break: break-all;
+}
+.link-btn:hover { text-decoration: underline; }
+.link-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; color: var(--muted); font-family: var(--mono); font-size: 0.78rem; }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+/* Legend markers are small file rectangles, matching the node shape on the map. */
+.dot { width: 11px; height: 11px; border-radius: 2px; display: inline-block; }
+.dot-entry { background: var(--accent); }
+.dot-node { background: var(--muted); }
+.dot-cycle { background: var(--rose); }
+.dot-orphan { background: var(--amber); }
+
+#graph-wrap { overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); min-height: 380px; background: var(--inset); }
+#graph { display: block; }
+.empty-state { text-align: center; padding: 100px 20px; color: var(--muted); }
+.empty-title { font-size: 1.2rem; color: var(--text); font-weight: 650; margin-bottom: 6px; }
+
+.node { cursor: pointer; }
+.node rect { fill: var(--surface-2); stroke: var(--border-strong); stroke-width: 1.5; rx: 4; }
+.node text { fill: var(--text); font-family: var(--mono); font-size: 12px; }
+.node .folder { fill: var(--muted); font-size: 10px; }
+.node.cycle rect { stroke: var(--rose); }
+.node.orphan rect { stroke: var(--amber); stroke-dasharray: 5 4; }
+.node.entry rect { stroke: var(--accent); }
+.node.selected rect { stroke: var(--text); stroke-width: 2.5; }
+.node.dim { opacity: 0.28; }
+.edge { stroke: #576a86; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+.edge.highlight-dep { stroke: var(--accent); stroke-width: 2.6; }
+/* Dependents read as a dashed neutral line, distinct from deps without a second accent. */
+.edge.highlight-dependent { stroke: var(--text); stroke-width: 2.2; stroke-dasharray: 6 4; }
+.edge.dim { opacity: 0.15; }
+
+/* Insights: ruled rows under the map, status carried by the heading color. */
+.insights { display: grid; margin-top: 6px; }
+.insight { border-top: 1px solid var(--border); padding: 12px 2px; }
+.insight strong { display: block; margin-bottom: 2px; }
+.insight.bad strong { color: var(--rose); }
+.insight.warn strong { color: var(--amber); }
+.insight.good strong { color: var(--green); }
+.insight p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.insight code { word-break: break-all; }
+
+.inspector .path { font-family: var(--mono); font-weight: 700; word-break: break-all; }
+.inspector h3 { font-family: var(--mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 18px 0 6px; }
+.inspector ul { margin: 0; padding-left: 18px; font-family: var(--mono); font-size: 0.85rem; }
+/* Badges are status labels: rectangular mono tags, color only where it means state. */
+.badge { display: inline-block; border-radius: 4px; padding: 2px 8px; font-family: var(--mono); font-size: 0.74rem; font-weight: 700; margin-right: 6px; }
+.badge-cycle { background: rgba(244, 63, 94, 0.16); color: #fda4af; }
+.badge-entry { background: rgba(34, 211, 238, 0.14); color: #a5f3fc; }
+.badge-orphan { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+.badge-hub { background: var(--surface-2); color: var(--text); border: 1px solid var(--border-strong); }
+
+footer {
+  padding: 14px clamp(16px, 4vw, 40px) 28px; color: var(--muted);
+  font-family: var(--mono); font-size: 0.8rem; border-top: 1px solid var(--border);
+}
+footer p { margin: 0; }
+
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 1fr; gap: 20px; }
+  textarea { min-height: 220px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}

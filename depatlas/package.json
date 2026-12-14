@@ -1,0 +1,13 @@
+{
+  "name": "depatlas",
+  "version": "0.2.0",
+  "description": "See your codebase's hidden wiring — circular dependencies, orphans, and hubs, right in your browser. Interactive dependency graph, 100% client-side.",
+  "main": "src/graph.js",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "start": "npx serve ."
+  },
+  "keywords": ["dependency-graph", "circular-dependency", "static-analysis", "developer-tools", "visualization"],
+  "license": "MIT",
+  "author": "Matthew Raphael Samosir"
+}
